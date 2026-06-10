@@ -1,0 +1,98 @@
+/*
+ Theme Name: GeneratePress Child
+ Template: generatepress
+*/
+:root {
+  --sola-gold: #F5B700;
+  --sola-turquoise: #00A8A8;
+  --sola-white: #FFFFFF;
+  --sola-dark: #0F172A;
+  --sola-green: #6BBE44;
+}
+
+body {
+  margin: 0;
+  background: var(--sola-white);
+  color: var(--sola-dark);
+  font-family: system-ui, sans-serif;
+  padding-top: 70px; /* Décale le contenu sous le header */
+}
+
+/* Header */
+.site-header {
+  background: linear-gradient(90deg, var(--sola-gold), var(--sola-turquoise));
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* Ajouts importants */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.site-logo img {
+  height: 42px;
+}
+
+/* Burger */
+.burger {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.burger span {
+  height: 3px;
+  width: 100%;
+  background: var(--sola-white);
+  border-radius: 999px;
+}
+
+/* Menu */
+.main-nav {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.95);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.main-nav.is-open {
+  display: flex;
+}
+
+.main-nav a {
+  color: var(--sola-white);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Hover premium */
+.main-nav a:hover {
+  color: var(--sola-gold);
+  transform: scale(1.05);
+  transition: 0.2s ease;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--sola-dark);
+  color: var(--sola-white);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
