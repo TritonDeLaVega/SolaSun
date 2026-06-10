@@ -1,0 +1,40 @@
+# WordPress core
+wp-admin/
+wp-includes/
+
+# WordPress uploads
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backups/
+wp-content/ai1wm-backups/
+
+# Plugins (si tu veux les ignorer)
+wp-content/plugins/
+
+# LocalWP
+*.sql
+*.sql.gz
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node / build
+node_modules/
+npm-debug.log
+
+# Composer
+vendor/
+composer.lock
+
+# VS Code
+.vscode/
+
+# System archives
+*.zip
+*.tar.gz
