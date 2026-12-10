@@ -19,6 +19,6 @@ if (! defined('ABSPATH')) exit;
 <nav class="main-nav" aria-hidden="true">
     <a href="/">Accueil</a>
     <a href="#">Locations</a>
-    <a href="#">Achats</a>
+    <a href="<?php echo esc_url(solasun_get_shop_url()); ?>">Achats</a>
     <a href="#">Contact</a>
 </nav>

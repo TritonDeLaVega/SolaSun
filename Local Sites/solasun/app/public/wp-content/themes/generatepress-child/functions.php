@@ -1,6 +1,18 @@
 <?php
 if (! defined('ABSPATH')) exit;
 
+function solasun_get_shop_url() {
+    if (function_exists('wc_get_page_permalink')) {
+        $shop_url = wc_get_page_permalink('shop');
+
+        if ($shop_url) {
+            return $shop_url;
+        }
+    }
+
+    return home_url('/shop/');
+}
+
 /**
  * Enqueue styles & scripts SolaSun
  */
