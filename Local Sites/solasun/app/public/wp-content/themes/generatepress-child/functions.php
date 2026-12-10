@@ -75,6 +75,16 @@ add_action('wp_enqueue_scripts', function () {
 
     if (function_exists('WC')) {
         wp_enqueue_script('wc-cart-fragments');
+
+        if (function_exists('is_cart') && is_cart()) {
+            wp_enqueue_script(
+                'solasun-cart-count',
+                get_stylesheet_directory_uri() . '/assets/js/cart-count.js',
+                array('wc-cart-fragments'),
+                filemtime(get_stylesheet_directory() . '/assets/js/cart-count.js'),
+                true
+            );
+        }
     }
 });
 
