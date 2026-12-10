@@ -13,6 +13,33 @@ function solasun_get_shop_url() {
     return home_url('/shop/');
 }
 
+function solasun_get_cart_url() {
+    if (function_exists('wc_get_cart_url')) {
+        return wc_get_cart_url();
+    }
+
+    return home_url('/cart/');
+}
+
+function solasun_get_cart_count_markup($id) {
+    $count = function_exists('WC') && WC()->cart
+        ? WC()->cart->get_cart_contents_count()
+        : 0;
+
+    return sprintf(
+        '<span class="solasun-cart-count" id="%1$s" aria-hidden="true">%2$s</span>',
+        esc_attr($id),
+        $count > 0 ? esc_html((string) $count) : ''
+    );
+}
+
+add_filter('woocommerce_add_to_cart_fragments', function ($fragments) {
+    $fragments['#solasun-header-cart-count'] = solasun_get_cart_count_markup('solasun-header-cart-count');
+    $fragments['#solasun-menu-cart-count'] = solasun_get_cart_count_markup('solasun-menu-cart-count');
+
+    return $fragments;
+});
+
 /**
  * Enqueue styles & scripts SolaSun
  */
@@ -45,6 +72,10 @@ add_action('wp_enqueue_scripts', function () {
         filemtime(get_stylesheet_directory() . '/assets/js/burger.js'),
         true
     );
+
+    if (function_exists('WC')) {
+        wp_enqueue_script('wc-cart-fragments');
+    }
 });
 
 
