@@ -721,6 +721,282 @@ body .inside-article {
   max-width: none;
 }
 
+/* =============== BOUTIQUE WOOCOMMERCE SOLASUN =============== */
+.solasun-shop {
+  min-height: 70vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(245, 183, 0, 0.14), transparent 22rem),
+    linear-gradient(180deg, #fff 0%, #f7faf9 100%);
+}
+
+.solasun-shop-hero {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: var(--sola-white);
+  background: linear-gradient(135deg, var(--sola-turquoise) 0%, var(--sola-dark) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.solasun-shop-hero::after {
+  content: '';
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  right: -8rem;
+  bottom: -14rem;
+  box-shadow: 0 0 0 4rem rgba(255, 255, 255, 0.035);
+}
+
+.solasun-shop-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--sola-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.solasun-shop-hero h1 {
+  margin: 0;
+  color: var(--sola-white);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.solasun-shop-intro {
+  max-width: 620px;
+  margin: 1.25rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.solasun-shop-content {
+  width: min(1440px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 3.5rem 0 5rem;
+}
+
+.solasun-shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #dde5e3;
+}
+
+.solasun-shop-toolbar .woocommerce-result-count {
+  float: none;
+  margin: 0;
+  color: #64748b;
+}
+
+.solasun-shop-toolbar .woocommerce-ordering {
+  float: none;
+  margin: 0;
+}
+
+.solasun-shop-toolbar select {
+  min-width: 210px;
+  height: 46px;
+  padding: 0 2.5rem 0 1rem;
+  border: 1px solid #d9e2df;
+  border-radius: 10px;
+  background: var(--sola-white);
+  color: var(--sola-dark);
+}
+
+.solasun-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.solasun-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  background: var(--sola-white);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.solasun-product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+}
+
+.solasun-product-media {
+  height: clamp(230px, 24vw, 330px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #edf7f5 0%, #fff8dc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.solasun-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.solasun-product-card:hover .solasun-product-media img {
+  transform: scale(1.025);
+}
+
+.solasun-product-badge {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sola-gold);
+  color: var(--sola-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.solasun-product-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 1.5rem;
+}
+
+.solasun-product-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.solasun-product-title a {
+  color: var(--sola-dark);
+  text-decoration: none;
+}
+
+.solasun-product-title a:hover {
+  color: var(--sola-turquoise);
+}
+
+.solasun-product-description {
+  margin: 0 0 1.25rem;
+  color: #64748b;
+  line-height: 1.65;
+}
+
+.solasun-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid #edf1ef;
+}
+
+.solasun-product-price,
+.solasun-product-price del,
+.solasun-product-price ins {
+  color: var(--sola-dark);
+  font-weight: 800;
+}
+
+.solasun-product-price del {
+  margin-right: 0.35rem;
+  color: #94a3b8;
+  font-size: 0.85em;
+}
+
+.solasun-product-price ins {
+  background: transparent;
+  color: #b45309;
+  text-decoration: none;
+}
+
+.solasun-product-action .button,
+.solasun-product-action .add_to_cart_button,
+.solasun-product-action .product_type_simple {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sola-turquoise);
+  color: var(--sola-white);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.solasun-product-action .button:hover {
+  background: var(--sola-dark);
+  transform: translateY(-2px);
+}
+
+.solasun-shop .woocommerce-pagination {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.solasun-shop-empty {
+  padding: 4rem 1.5rem;
+  border-radius: 18px;
+  background: var(--sola-white);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .solasun-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .solasun-shop-hero {
+    min-height: 220px;
+  }
+
+  .solasun-shop-content {
+    width: min(100% - 2rem, 1440px);
+    padding-top: 2.25rem;
+  }
+
+  .solasun-shop-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .solasun-shop-toolbar select {
+    width: 100%;
+  }
+
+  .solasun-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solasun-product-media {
+    height: 260px;
+  }
+}
+
 body .inside-article {
   padding: 0;
   margin: 0;
