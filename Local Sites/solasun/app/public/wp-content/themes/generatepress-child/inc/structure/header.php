@@ -29,7 +29,7 @@ if (! defined('ABSPATH')) exit;
 
 <nav class="main-nav" aria-hidden="true">
     <a href="/">Home</a>
-    <a href="#">Rentals</a>
+    <a href="<?php echo esc_url(solasun_get_rentals_url()); ?>">Rentals</a>
     <a href="<?php echo esc_url(solasun_get_shop_url()); ?>">Shop</a>
     <a class="main-nav-cart" href="<?php echo esc_url(solasun_get_cart_url()); ?>">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

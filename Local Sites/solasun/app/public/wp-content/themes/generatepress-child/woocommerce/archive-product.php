@@ -6,14 +6,29 @@
 defined('ABSPATH') || exit;
 
 get_header('shop');
+$is_rentals_archive = is_product_category('rentals');
 ?>
 
 <main class="solasun-shop" id="main">
     <header class="solasun-shop-hero">
-        <p class="solasun-shop-eyebrow"><?php esc_html_e('SolaSun Marketplace', 'generatepress-child'); ?></p>
+        <p class="solasun-shop-eyebrow">
+            <?php
+            if ($is_rentals_archive) {
+                esc_html_e('SolaSun Rentals', 'generatepress-child');
+            } else {
+                esc_html_e('SolaSun Marketplace', 'generatepress-child');
+            }
+            ?>
+        </p>
         <h1><?php woocommerce_page_title(); ?></h1>
         <p class="solasun-shop-intro">
-            <?php esc_html_e('Discover quality products selected for everyday life.', 'generatepress-child'); ?>
+            <?php
+            if ($is_rentals_archive) {
+                esc_html_e('Explore our available properties and vehicles for rent.', 'generatepress-child');
+            } else {
+                esc_html_e('Discover quality products selected for everyday life.', 'generatepress-child');
+            }
+            ?>
         </p>
     </header>
 

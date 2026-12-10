@@ -13,6 +13,60 @@ function solasun_get_shop_url() {
     return home_url('/shop/');
 }
 
+function solasun_get_rentals_url() {
+    $rentals_category = get_term_by('slug', 'rentals', 'product_cat');
+
+    if ($rentals_category && ! is_wp_error($rentals_category)) {
+        $rentals_url = get_term_link($rentals_category, 'product_cat');
+
+        if (! is_wp_error($rentals_url)) {
+            return $rentals_url;
+        }
+    }
+
+    return solasun_get_shop_url();
+}
+
+add_action('init', function () {
+    if (! taxonomy_exists('product_cat') || get_option('solasun_rentals_category_initialized')) {
+        return;
+    }
+
+    $rentals_category = term_exists('rentals', 'product_cat');
+
+    if (! $rentals_category) {
+        $rentals_category = wp_insert_term(
+            'Rentals',
+            'product_cat',
+            array(
+                'slug' => 'rentals',
+                'description' => 'Properties and vehicles available to rent.',
+            )
+        );
+    }
+
+    if (is_wp_error($rentals_category)) {
+        error_log('SolaSun could not initialize the Rentals product category: ' . $rentals_category->get_error_message());
+        return;
+    }
+
+    update_option('solasun_rentals_category_initialized', 1, false);
+}, 20);
+
+add_action('admin_menu', function () {
+    add_submenu_page(
+        'edit.php?post_type=product',
+        __('Rentals', 'generatepress-child'),
+        __('Rentals', 'generatepress-child'),
+        'edit_products',
+        'solasun-rentals',
+        function () {
+            wp_safe_redirect(admin_url('edit.php?post_type=product&product_cat=rentals'));
+            exit;
+        }
+    );
+}, 99);
+
 function solasun_get_cart_url() {
     if (function_exists('wc_get_cart_url')) {
         return wc_get_cart_url();
