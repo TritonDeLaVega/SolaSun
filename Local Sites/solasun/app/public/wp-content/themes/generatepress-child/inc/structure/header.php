@@ -17,8 +17,8 @@ if (! defined('ABSPATH')) exit;
 </header>
 
 <nav class="main-nav" aria-hidden="true">
-    <a href="/">Accueil</a>
-    <a href="#">Locations</a>
-    <a href="<?php echo esc_url(solasun_get_shop_url()); ?>">Achats</a>
+    <a href="/">Home</a>
+    <a href="#">Rentals</a>
+    <a href="<?php echo esc_url(solasun_get_shop_url()); ?>">Shop</a>
     <a href="#">Contact</a>
 </nav>
