@@ -1,0 +1,8 @@
+@keyframes cynder-spin {
+	100% {
+		transform: rotate(360deg);
+	}
+}
+.cynder-spinning {
+	animation: cynder-spin 1s linear infinite;
+}
