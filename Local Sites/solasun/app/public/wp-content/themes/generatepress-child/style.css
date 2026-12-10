@@ -970,6 +970,13 @@ body .inside-article {
   }
 }
 
+@media (min-width: 769px) and (max-width: 1439px) {
+  .solasun-shop-hero {
+    min-height: 300px;
+    padding: 6rem 1.5rem 4rem;
+  }
+}
+
 @media (max-width: 900px) {
   .solasun-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
