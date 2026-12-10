@@ -40,7 +40,7 @@ body:not(.admin-bar) {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 9999;
+  z-index: 10001;
   box-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
 
@@ -237,7 +237,6 @@ body:not(.admin-bar) {
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
 }
 
 img,
@@ -579,10 +578,6 @@ svg {
     padding: 0;
   }
 
-  body {
-    overflow-x: hidden;
-  }
-
   body .site-footer,
   .site-footer,
   body #wp-footer {
@@ -590,6 +585,12 @@ svg {
     max-width: none;
     margin: 0;
     padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 782px) {
+  #wpadminbar .display-name {
+    display: none;
   }
 }
 
@@ -721,6 +722,10 @@ body .inside-article {
 body .inside-article {
   padding: 0;
   margin: 0;
+}
+
+body.home #content.site-content {
+  display: block;
 }
 
 .home-hero,
