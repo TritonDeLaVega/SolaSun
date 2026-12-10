@@ -80,7 +80,13 @@ $is_rentals_archive = is_product_category('rentals');
                                         <?php echo wp_kses_post($product->get_price_html()); ?>
                                     </div>
                                     <div class="solasun-product-action">
-                                        <?php woocommerce_template_loop_add_to_cart(); ?>
+                                        <?php if (function_exists('solasun_rentals_is_product') && solasun_rentals_is_product($product->get_id())) : ?>
+                                            <a class="button" href="<?php echo esc_url($product_url); ?>">
+                                                <?php esc_html_e('Choose rental weeks', 'generatepress-child'); ?>
+                                            </a>
+                                        <?php else : ?>
+                                            <?php woocommerce_template_loop_add_to_cart(); ?>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </div>

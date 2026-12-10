@@ -1569,3 +1569,211 @@ body.woocommerce-cart .wp-block-woocommerce-empty-cart-block .wc-block-grid__pro
     width: auto;
   }
 }
+
+.single-product .solasun-rental-booking {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #dce8e4;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f3fbf9 0%, #fffdf5 100%);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+}
+
+.solasun-rental-weekly-rate,
+.solasun-rental-booking-instructions,
+.solasun-rental-selection,
+.solasun-rental-total,
+.solasun-rental-calendar-legend {
+  margin: 0;
+}
+
+.solasun-rental-weekly-rate {
+  color: var(--sola-dark);
+  font-size: 1.05rem;
+}
+
+.solasun-rental-weekly-rate .woocommerce-Price-amount {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.solasun-rental-booking-instructions {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.solasun-rental-calendar {
+  width: 100%;
+  max-width: 480px;
+  padding: 1rem;
+  border: 1px solid #e2e8e5;
+  border-radius: 14px;
+  background: var(--sola-white);
+}
+
+.solasun-rental-calendar-header {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.solasun-rental-calendar-month {
+  margin: 0;
+  color: var(--sola-dark);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.solasun-rental-calendar-nav {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid #dce8e4;
+  border-radius: 50%;
+  background: #f3fbf9;
+  color: var(--sola-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.solasun-rental-calendar-nav:hover:not(:disabled),
+.solasun-rental-calendar-nav:focus-visible {
+  border-color: var(--sola-turquoise);
+  background: var(--sola-turquoise);
+  color: var(--sola-white);
+}
+
+.solasun-rental-calendar-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.solasun-rental-calendar-weekdays,
+.solasun-rental-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+
+.solasun-rental-calendar-weekdays {
+  margin-bottom: 0.4rem;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.solasun-rental-calendar-day {
+  display: grid;
+  min-width: 0;
+  min-height: 2.35rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sola-dark);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+button.solasun-rental-calendar-day.is-available:hover,
+button.solasun-rental-calendar-day.is-available:focus-visible {
+  border-color: var(--sola-turquoise);
+  background: #e6f7f4;
+}
+
+button.solasun-rental-calendar-day.is-selected {
+  background: var(--sola-turquoise);
+  color: var(--sola-white);
+  font-weight: 800;
+}
+
+button.solasun-rental-calendar-day.is-unavailable {
+  color: #94a3b8;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.solasun-rental-calendar-day.is-outside {
+  visibility: hidden;
+}
+
+.solasun-rental-calendar-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.solasun-rental-legend-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.solasun-rental-legend-dot.is-available {
+  background: var(--sola-turquoise);
+}
+
+.solasun-rental-selection {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.solasun-rental-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #dce8e4;
+  color: var(--sola-dark);
+  font-size: 1.05rem;
+}
+
+.solasun-rental-total [data-rental-total] {
+  color: #b45309;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.single-product .single_add_to_cart_button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.solasun-rental-calendar-error,
+.solasun-rental-calendar-notice {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.solasun-rental-price-suffix {
+  color: #64748b;
+  font-size: 0.8em;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .solasun-rental-calendar {
+    padding: 0.65rem;
+  }
+
+  .solasun-rental-calendar-day {
+    min-height: 2rem;
+  }
+}

@@ -1,6 +1,8 @@
 <?php
 if (! defined('ABSPATH')) exit;
 
+require_once get_stylesheet_directory() . '/inc/rentals-booking.php';
+
 function solasun_get_shop_url() {
     if (function_exists('wc_get_page_permalink')) {
         $shop_url = wc_get_page_permalink('shop');
