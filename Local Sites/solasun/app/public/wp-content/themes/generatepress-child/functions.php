@@ -1,30 +1,51 @@
 <?php
+if (! defined('ABSPATH')) exit;
 
 /**
  * Enqueue styles & scripts SolaSun
  */
-
 add_action('wp_enqueue_scripts', function () {
 
-    // Charger le style du parent GeneratePress
     wp_enqueue_style(
         'gp-parent-style',
         get_template_directory_uri() . '/style.css'
     );
 
-    // Charger le style du thème enfant
     wp_enqueue_style(
         'solasun-style',
         get_stylesheet_directory_uri() . '/style.css',
-        array('gp-parent-style')
+        array('gp-parent-style'),
+        filemtime(get_stylesheet_directory() . '/style.css')
     );
 
-    // Charger le script du menu burger
+    wp_enqueue_script(
+        'solasun-animations',
+        get_stylesheet_directory_uri() . '/assets/js/animations.js',
+        array(),
+        filemtime(get_stylesheet_directory() . '/assets/js/animations.js'),
+        true
+    );
+
     wp_enqueue_script(
         'solasun-burger',
         get_stylesheet_directory_uri() . '/assets/js/burger.js',
         array(),
-        null,
+        filemtime(get_stylesheet_directory() . '/assets/js/burger.js'),
         true
     );
+});
+
+
+/**
+ * Remplacer le header GeneratePress par ton header custom
+ */
+add_action('after_setup_theme', function () {
+
+    // Désactiver le header du parent
+    remove_action('generate_header', 'generate_construct_header');
+
+    // Injecter ton header custom juste après <body>
+    add_action('wp_body_open', function () {
+        require get_stylesheet_directory() . '/inc/structure/header.php';
+    });
 });
