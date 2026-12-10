@@ -1209,6 +1209,23 @@ body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-components-totals-foo
   font-weight: 800;
 }
 
+body.woocommerce-cart .wp-block-woocommerce-empty-cart-block > .wp-block-buttons > .wp-block-button > .wp-block-button__link {
+  border: 0;
+  border-radius: 999px;
+  background: var(--sola-gold);
+  color: var(--sola-dark);
+  font-weight: 800;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+body.woocommerce-cart .wp-block-woocommerce-empty-cart-block > .wp-block-buttons > .wp-block-button > .wp-block-button__link:hover,
+body.woocommerce-cart .wp-block-woocommerce-empty-cart-block > .wp-block-buttons > .wp-block-button > .wp-block-button__link:focus-visible {
+  background: #ffd24a;
+  color: var(--sola-dark);
+  box-shadow: 0 6px 16px rgba(245, 183, 0, 0.28);
+  transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
   body.woocommerce-cart .entry-title {
     padding-top: 2rem;
