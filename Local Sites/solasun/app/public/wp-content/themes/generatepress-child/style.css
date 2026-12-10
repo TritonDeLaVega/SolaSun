@@ -1129,6 +1129,11 @@ body.woocommerce-cart .wp-block-woocommerce-cart {
   color: var(--sola-dark);
 }
 
+body.woocommerce-cart .entry-content > .wp-block-woocommerce-cart.alignwide {
+  width: 100%;
+  margin: 0 auto;
+}
+
 body.woocommerce-cart .wp-block-woocommerce-cart h2,
 body.woocommerce-cart .wp-block-woocommerce-cart h3 {
   color: var(--sola-dark);
@@ -1242,4 +1247,148 @@ body.home #content.site-content {
 .shop-header {
   max-width: 1600px;
   margin-inline: auto;
+}
+
+@media (max-width: 1024px) {
+  body.woocommerce-cart .entry-title {
+    padding: 2rem 1.25rem 0;
+  }
+
+  body.woocommerce-cart .entry-content {
+    padding: 1.25rem 1.25rem 3rem;
+  }
+
+  body.woocommerce-cart .entry-content > .wp-block-woocommerce-cart.alignwide {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-components-sidebar-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart__main,
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart__sidebar {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body.woocommerce-cart .entry-title {
+    padding: 1.5rem 1rem 0;
+    font-size: 2rem;
+  }
+
+  body.woocommerce-cart .entry-content {
+    padding: 1rem 1rem 2rem;
+  }
+
+  body.woocommerce-cart .entry-content > .wp-block-woocommerce-cart.alignwide {
+    width: 100%;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart__main,
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart__sidebar {
+    padding: 1rem;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-items,
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-items tbody {
+    display: block;
+    width: 100%;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-items thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-items__row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0 0.875rem;
+    width: 100%;
+    padding: 1rem 0;
+    border-top: 1px solid #e2e8e5;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__image,
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__product,
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__total {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__image {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 64px;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__image img {
+    width: 64px;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__product {
+    grid-column: 2;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__prices {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.4rem;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__prices del {
+    color: #64748b;
+    font-size: 0.9em;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__prices ins {
+    color: var(--sola-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__total {
+    grid-column: 2;
+    margin-top: 0.75rem;
+    text-align: left;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__total-price-and-sale-badge-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-components-product-metadata__description {
+    display: none;
+  }
+
+  body.woocommerce-cart .wp-block-woocommerce-cart .wc-block-cart-item__quantity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 }
